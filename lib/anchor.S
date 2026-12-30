@@ -17,6 +17,13 @@
 
 #include <linux/linkage.h>
 
+#ifndef SYM_FUNC_START
+#define SYM_FUNC_START(name) ENTRY(name)
+#endif
+#ifndef SYM_FUNC_END
+#define SYM_FUNC_END(name) ENDPROC(name)
+#endif
+
 #ifdef __x86_64__
 #include <asm/asm.h>
 
